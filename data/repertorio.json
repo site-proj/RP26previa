@@ -1,0 +1,20 @@
+{
+  "titulo": "Renascer Praise 26 — Remember",
+  "musicas": [
+    {
+      "id": "ele-fara",
+      "titulo": "Ele Faz",
+      "audio": "assets/audio/07-ele-fara-todos.mp3",
+      "letra": "assets/lyrics/ele-faz.json",
+      "texto": "assets/lyrics/textos/ele-fara.txt",
+      "capa": "assets/images/covers/07-ele-fara.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/07-ele-fara-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/07-ele-fara-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/07-ele-fara-tenor.mp3?v=2"
+      },
+      "duracao": 325,
+      "capaLarga": "assets/images/covers/wide/07-ele-fara.webp"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Material de Estudo — Renascer Praise 26",
+  "short_name": "Praise 26",
+  "description": "Letras e áudios para o coral estudar as músicas do Praise 26.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100B09",
+  "theme_color": "#100B09",
+  "icons": [
+    { "src": "assets/images/icone-192.png?v=3", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/images/icone-512.png?v=3", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/images/icone-maskable-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
