@@ -5,7 +5,7 @@ const CIFRA = [
   { nome: 'Estrofe', linhas: ['[F]Eu sei, é tempo de andar pelo que creio', '[C/E]Não vou deixar meu coração [Dm7]me enganar', 'Vou con[Bb]fiar [C] [Bb/F]'] },
   { nome: 'Refrão', linhas: ['[F]Deus não depende do que sou e do que tenho', '[C/E]Para os seus grandes milagres [Dm7]manifestar', 'Vou con[Bb]fiar [C] [Bb/D]', 'Ele fa[Gm7]rá',
     '', 'Meu [F]Deus não é homem, pra que min[C/E]ta', 'O que prometeu, ele fa[Gm7]rá, ele fa[Bb]rá', '', 'Meu [F]Deus não é homem, pra que min[C/E]ta', 'O que prometeu, ele fa[Gm7]rá, ele fa[Bb]rá'] },
-  { nome: 'Ponte', vezes: '4x', linhas: ['Passem os [Bbmaj7]céus e passe a terra', 'Arro[Gm7]gantes, poderosos', 'Ele não [Gm7]mu[F]da e [GM7]fa[F]rá', 'Ele não [F]mu[C/E]da e [F]fa[C/E]rá ([Csus4] – [D])'], nota: 'Na 1ª vez, a última linha é “Não muda e fará”.' },
+  { nome: 'Ponte', vezes: '4x', linhas: ['Passem os [Bbmaj7]céus e passe a terra,', 'Arro[Gm7]gantes, poderosos,', 'Ele não [Gm7]mu[F]da e [GM7]fa[F]rá', 'Ele não [F]mu[C/E]da e [F]fa[C/E]rá ([Csus4] – [D])'], nota: 'Na 1ª vez, a última linha é “Não muda e fará”.' },
   { nome: 'Final em Sol', curto: 'Final', nota: 'Aqui a música sobe um tom: de Fá para Sol.', antes: true, linhas: ['Meu [G]Deus não é homem, pra que min[D/F#]ta', 'O que prometeu, ele fa[Am7]rá, ele fa[Csus]rá', '', 'Meu [G]Deus não é homem, pra que min[D/F#]ta', 'O que prometeu, ele fa[Am7]rá, ele fa[C9]rá'] },
 ];
 const $ = (id) => document.getElementById(id), novo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
