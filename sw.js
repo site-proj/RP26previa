@@ -1,7 +1,7 @@
 // Material de Estudo Praise 26 — funciona sem internet.
 // Páginas/letras: rede primeiro (sempre a versão nova), cópia guardada se estiver sem internet.
 // Músicas: só ficam no aparelho quando a pessoa toca em "Baixar músicas"; o player lê do aparelho, inclusive em trechos (Range).
-const APP = 'rp26previa-app-v2';
+const APP = 'rp26previa-app-v3';
 const AUDIO = 'praise26-audio';
 const BASE = ['./', 'index.html', 'css/style.css', 'js/lyrics.js', 'js/player.js', 'js/intro.js', 'js/abertura-inicio.js', 'js/abertura-posicao.js', 'js/legal.js', 'js/modulos.js', 'assets/fonts/geist-latin-5.woff2', 'data/repertorio.json', 'data/ondas.json', 'manifest.webmanifest',
   'assets/images/marca-remember.webp', 'assets/images/background-palco.webp', 'assets/images/abertura-remember.webp', 'assets/images/abertura-remember-desfoque.webp', 'assets/images/titulo-rp.webp', 'assets/images/titulo-xxvi.webp', 'assets/images/banner-xxvi.webp', 'assets/images/banner-xxvi-800.webp', 'assets/images/logo-louvor.webp', 'assets/images/icone-192.png',

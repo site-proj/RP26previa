@@ -1547,7 +1547,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('rp26previa-app-v2');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('rp26previa-app-v3');
       await appC.addAll(['banda/', 'banda/teclado.css', 'banda/teclado.js', 'banda/piano.js', 'banda/cifra.js', 'banda/partitura/p1.webp', 'banda/partitura/p2.webp', 'banda/partitura/p3.webp', 'banda/partitura/p4.webp', 'banda/partitura/p5.webp', 'banda/partitura/p6.webp', 'banda/partitura/p7.webp', 'banda/partitura/p8.webp', 'banda/ele-faz-introducao.mid']).catch(() => {});   // o teclado também fica para uso sem internet
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
