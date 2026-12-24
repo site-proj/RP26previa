@@ -3,7 +3,7 @@
   "musicas": [
     {
       "id": "ele-fara",
-      "titulo": "Ele Faz",
+      "titulo": "Ele Fará",
       "audio": "assets/audio/07-ele-fara-todos.mp3",
       "letra": "assets/lyrics/ele-faz.json",
       "texto": "assets/lyrics/textos/ele-fara.txt",
