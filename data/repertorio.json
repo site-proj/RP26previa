@@ -2,6 +2,96 @@
   "titulo": "Renascer Praise 26 — Remember",
   "musicas": [
     {
+      "id": "celebramos",
+      "titulo": "Celebramos",
+      "audio": "assets/audio/01-celebramos-todos.mp3",
+      "letra": "assets/lyrics/celebramos.json",
+      "texto": "assets/lyrics/textos/celebramos.txt",
+      "capa": "assets/images/covers/01-celebramos.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/01-celebramos-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/01-celebramos-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/01-celebramos-tenor.mp3?v=2"
+      },
+      "duracao": 352,
+      "capaLarga": "assets/images/covers/wide/01-celebramos.webp"
+    },
+    {
+      "id": "povo-apostolico",
+      "titulo": "Povo Apostólico",
+      "audio": "assets/audio/02-povo-apostolico-todos.mp3",
+      "letra": "assets/lyrics/povo-apostolico.json",
+      "texto": "assets/lyrics/textos/povo-apostolico.txt",
+      "capa": "assets/images/covers/02-povo-apostolico.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/02-povo-apostolico-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/02-povo-apostolico-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/02-povo-apostolico-tenor.mp3?v=2"
+      },
+      "duracao": 256,
+      "capaLarga": "assets/images/covers/wide/02-povo-apostolico.webp"
+    },
+    {
+      "id": "conheco-o-nome",
+      "titulo": "Conheço o Nome",
+      "audio": "assets/audio/03-conheco-o-nome-todos.mp3",
+      "letra": "assets/lyrics/conheco-o-nome.json",
+      "texto": "assets/lyrics/textos/conheco-o-nome.txt",
+      "capa": "assets/images/covers/03-conheco-o-nome.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/03-conheco-o-nome-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/03-conheco-o-nome-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/03-conheco-o-nome-tenor.mp3?v=2"
+      },
+      "duracao": 353,
+      "capaLarga": "assets/images/covers/wide/03-conheco-o-nome.webp"
+    },
+    {
+      "id": "com-teu-fogo",
+      "titulo": "Com Teu Fogo",
+      "audio": "assets/audio/04-com-teu-fogo-todos.mp3",
+      "letra": "assets/lyrics/com-teu-fogo.json",
+      "texto": "assets/lyrics/textos/com-teu-fogo.txt",
+      "capa": "assets/images/covers/04-com-teu-fogo.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/04-com-teu-fogo-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/04-com-teu-fogo-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/04-com-teu-fogo-tenor.mp3?v=2"
+      },
+      "duracao": 277,
+      "capaLarga": "assets/images/covers/wide/04-com-teu-fogo.webp"
+    },
+    {
+      "id": "zero-chance",
+      "titulo": "Zero Chance",
+      "audio": "assets/audio/05-zero-chance-todos.mp3",
+      "letra": "assets/lyrics/zero-chance.json",
+      "texto": "assets/lyrics/textos/zero-chance.txt",
+      "capa": "assets/images/covers/05-zero-chance.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/05-zero-chance-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/05-zero-chance-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/05-zero-chance-tenor.mp3?v=2"
+      },
+      "duracao": 224,
+      "capaLarga": "assets/images/covers/wide/05-zero-chance.webp"
+    },
+    {
+      "id": "aquele",
+      "titulo": "Aquele",
+      "audio": "assets/audio/06-aquele-todos.mp3",
+      "letra": "assets/lyrics/aquele.json",
+      "texto": "assets/lyrics/textos/aquele.txt",
+      "capa": "assets/images/covers/06-aquele.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/06-aquele-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/06-aquele-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/06-aquele-tenor.mp3?v=2"
+      },
+      "duracao": 313,
+      "capaLarga": "assets/images/covers/wide/06-aquele.webp"
+    },
+    {
       "id": "ele-fara",
       "titulo": "Ele Fará",
       "audio": "assets/audio/07-ele-fara-todos.mp3",
@@ -15,6 +105,96 @@
       },
       "duracao": 325,
       "capaLarga": "assets/images/covers/wide/07-ele-fara.webp"
+    },
+    {
+      "id": "plano-perfeito",
+      "titulo": "Plano Perfeito",
+      "audio": "assets/audio/08-plano-perfeito-todos.mp3",
+      "letra": "assets/lyrics/plano-perfeito.json",
+      "texto": "assets/lyrics/textos/plano-perfeito.txt",
+      "capa": "assets/images/covers/08-plano-perfeito.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/08-plano-perfeito-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/08-plano-perfeito-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/08-plano-perfeito-tenor.mp3?v=2"
+      },
+      "duracao": 464,
+      "capaLarga": "assets/images/covers/wide/08-plano-perfeito.webp"
+    },
+    {
+      "id": "me-leva",
+      "titulo": "Me Leva",
+      "audio": "assets/audio/09-me-leva-todos.mp3",
+      "letra": "assets/lyrics/me-leva.json",
+      "texto": "assets/lyrics/textos/me-leva.txt",
+      "capa": "assets/images/covers/09-me-leva.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/09-me-leva-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/09-me-leva-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/09-me-leva-tenor.mp3?v=2"
+      },
+      "duracao": 404,
+      "capaLarga": "assets/images/covers/wide/09-me-leva.webp"
+    },
+    {
+      "id": "deus-do-sobrenatural",
+      "titulo": "Deus do Sobrenatural",
+      "audio": "assets/audio/10-deus-do-sobrenatural-todos.mp3",
+      "letra": "assets/lyrics/deus-do-sobrenatural.json",
+      "texto": "assets/lyrics/textos/deus-do-sobrenatural.txt",
+      "capa": "assets/images/covers/10-deus-do-sobrenatural.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/10-deus-do-sobrenatural-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/10-deus-do-sobrenatural-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/10-deus-do-sobrenatural-tenor.mp3?v=2"
+      },
+      "duracao": 375,
+      "capaLarga": "assets/images/covers/wide/10-deus-do-sobrenatural.webp"
+    },
+    {
+      "id": "a-ti-a-honra",
+      "titulo": "A Ti a Honra",
+      "audio": "assets/audio/12-a-ti-a-honra-todos.mp3",
+      "letra": "assets/lyrics/a-ti-a-honra.json",
+      "texto": "assets/lyrics/textos/a-ti-a-honra.txt",
+      "capa": "assets/images/covers/12-a-ti-a-honra.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/12-a-ti-a-honra-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/12-a-ti-a-honra-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/12-a-ti-a-honra-tenor.mp3?v=2"
+      },
+      "duracao": 407,
+      "capaLarga": "assets/images/covers/wide/12-a-ti-a-honra.webp"
+    },
+    {
+      "id": "te-adoramos",
+      "titulo": "Te Adoramos",
+      "audio": "assets/audio/13-te-adoramos-todos.mp3",
+      "letra": "assets/lyrics/te-adoramos.json",
+      "texto": "assets/lyrics/textos/te-adoramos.txt",
+      "capa": "assets/images/covers/13-te-adoramos.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/13-te-adoramos-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/13-te-adoramos-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/13-te-adoramos-tenor.mp3?v=2"
+      },
+      "duracao": 337,
+      "capaLarga": "assets/images/covers/wide/13-te-adoramos.webp"
+    },
+    {
+      "id": "adorador",
+      "titulo": "Adorador",
+      "audio": "assets/audio/14-adorador-todos.mp3",
+      "letra": "assets/lyrics/adorador.json",
+      "texto": "assets/lyrics/textos/adorador.txt",
+      "capa": "assets/images/covers/14-adorador.webp",
+      "naipes": {
+        "soprano": "assets/audio/naipes/14-adorador-soprano.mp3?v=2",
+        "contralto": "assets/audio/naipes/14-adorador-contralto.mp3?v=2",
+        "tenor": "assets/audio/naipes/14-adorador-tenor.mp3?v=2"
+      },
+      "duracao": 337,
+      "capaLarga": "assets/images/covers/wide/14-adorador.webp"
     }
   ]
 }

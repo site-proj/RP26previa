@@ -1,0 +1,361 @@
+{
+ "meta": {
+  "credito": "Composição: Jacob Sooter, Steven Furtick, Hank Bentley, Brandon Lake"
+ },
+ "lines": [
+  {
+   "start": 11.15,
+   "text": "Conheço um nome",
+   "estrofe": true
+  },
+  {
+   "start": 15.87,
+   "text": "Que acalma o vento e o mar"
+  },
+  {
+   "start": 19.79,
+   "text": "Conheço um nome"
+  },
+  {
+   "start": 24.19,
+   "text": "Que pode ressuscitar"
+  },
+  {
+   "start": 28.11,
+   "text": "Conheço um nome",
+   "estrofe": true
+  },
+  {
+   "start": 32.75,
+   "text": "Poderoso pra salvar"
+  },
+  {
+   "start": 36.75,
+   "text": "Só a Ele vou louvar"
+  },
+  {
+   "start": 40.67,
+   "text": "Clamo a Jesus",
+   "estrofe": true
+  },
+  {
+   "start": 43.63,
+   "text": "Clamo ao nome que cura"
+  },
+  {
+   "start": 47.87,
+   "text": "Venceu a morte, hoje reina"
+  },
+  {
+   "start": 52.11,
+   "text": "Algo ressuscitará"
+  },
+  {
+   "start": 56.27,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 60.35,
+   "text": "Clamo ao nome que salva",
+   "estrofe": true
+  },
+  {
+   "start": 64.75,
+   "text": "Digno de toda a glória"
+  },
+  {
+   "start": 68.75,
+   "text": "Algo ressuscitará"
+  },
+  {
+   "start": 72.99,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 78.2,
+   "text": "Tenho um Rei",
+   "estrofe": true
+  },
+  {
+   "start": 82.91,
+   "text": "Sobre a morte tem poder"
+  },
+  {
+   "start": 86.7,
+   "text": "E em suas mãos"
+  },
+  {
+   "start": 91.39,
+   "text": "As chaves do inferno estão"
+  },
+  {
+   "start": 95.07,
+   "text": "Com os seus pés",
+   "estrofe": true
+  },
+  {
+   "start": 99.47,
+   "text": "A serpente esmagou"
+  },
+  {
+   "start": 103.15,
+   "text": "O grande Eu Sou ressuscitou"
+  },
+  {
+   "start": 107.47,
+   "text": "Clamo a Jesus",
+   "estrofe": true
+  },
+  {
+   "start": 110.63,
+   "text": "Clamo ao nome que cura"
+  },
+  {
+   "start": 114.75,
+   "text": "Venceu a morte, hoje reina"
+  },
+  {
+   "start": 118.99,
+   "text": "Algo ressuscitará"
+  },
+  {
+   "start": 123.23,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 127.31,
+   "text": "Clamo ao nome que salva",
+   "estrofe": true
+  },
+  {
+   "start": 131.63,
+   "text": "Digno de toda a glória"
+  },
+  {
+   "start": 135.79,
+   "text": "Algo ressuscitará"
+  },
+  {
+   "start": 139.95,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 143.4,
+   "text": "Correntes caem",
+   "estrofe": true
+  },
+  {
+   "start": 148.35,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 151.5,
+   "text": "O inferno treme"
+  },
+  {
+   "start": 156.75,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 160,
+   "text": "Correntes caem",
+   "estrofe": true
+  },
+  {
+   "start": 165.03,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 168.2,
+   "text": "Correntes caem"
+  },
+  {
+   "start": 173.47,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 177.5,
+   "text": "",
+   "instrumental": true
+  },
+  {
+   "start": 209.2,
+   "text": "A morte não reina mais",
+   "estrofe": true
+  },
+  {
+   "start": 216.5,
+   "text": "A tumba vazia está"
+  },
+  {
+   "start": 225.9,
+   "text": "A morte não reina mais"
+  },
+  {
+   "start": 233.4,
+   "text": "A tumba vazia está"
+  },
+  {
+   "start": 242.7,
+   "text": "O morto viverá",
+   "estrofe": true
+  },
+  {
+   "start": 244.67,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 246.75,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 248.35,
+   "text": "Em seu nome, Jesus"
+  },
+  {
+   "start": 251.1,
+   "text": "O morto viverá",
+   "estrofe": true
+  },
+  {
+   "start": 253.2,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 255.3,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 256.71,
+   "text": "Em seu nome, Jesus"
+  },
+  {
+   "start": 259.5,
+   "text": "O morto viverá",
+   "estrofe": true
+  },
+  {
+   "start": 261.6,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 263.47,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 265.07,
+   "text": "Em seu nome, Jesus"
+  },
+  {
+   "start": 267.71,
+   "text": "O morto viverá",
+   "estrofe": true
+  },
+  {
+   "start": 269.79,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 271.87,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 273.43,
+   "text": "Em seu nome"
+  },
+  {
+   "start": 275,
+   "text": "Clamo a Jesus",
+   "estrofe": true
+  },
+  {
+   "start": 277.87,
+   "text": "Clamo ao nome que cura"
+  },
+  {
+   "start": 282.03,
+   "text": "Venceu a morte, hoje reina"
+  },
+  {
+   "start": 286.27,
+   "text": "Algo ressuscitará"
+  },
+  {
+   "start": 290.43,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 294.59,
+   "text": "Clamo ao nome que salva",
+   "estrofe": true
+  },
+  {
+   "start": 298.91,
+   "text": "Digno de toda a glória"
+  },
+  {
+   "start": 302.99,
+   "text": "Algo ressuscitará"
+  },
+  {
+   "start": 307.23,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 310.4,
+   "text": "Correntes caem",
+   "estrofe": true
+  },
+  {
+   "start": 315.63,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 318.7,
+   "text": "Correntes caem"
+  },
+  {
+   "start": 323.91,
+   "text": "Quando eu clamo a Jesus"
+  },
+  {
+   "start": 326.5,
+   "text": "O morto viverá",
+   "estrofe": true
+  },
+  {
+   "start": 328.6,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 330.7,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 331.95,
+   "text": "Em seu nome, Jesus"
+  },
+  {
+   "start": 334.51,
+   "text": "O morto viverá",
+   "estrofe": true
+  },
+  {
+   "start": 336.59,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 338.67,
+   "text": "O morto viverá"
+  },
+  {
+   "start": 340.27,
+   "text": "Em seu nome, Jesus"
+  },
+  {
+   "start": 345,
+   "text": "",
+   "instrumental": true
+  }
+ ]
+}
