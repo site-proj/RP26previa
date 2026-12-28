@@ -1,0 +1,61 @@
+/* Banda: player das músicas que ainda não têm cifra. Mesma barra da Ele Fará; no lugar dos acordes, a letra sincronizada da área Vozes.
+   Quando a cifra de uma música chegar, ela ganha página própria e entra em PRONTAS (lista.js). */
+const $ = (id) => document.getElementById(id), novo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const mm = (t) => (t / 60 | 0) + ':' + String(t % 60 | 0).padStart(2, '0'), calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('hashchange', () => location.reload());
+function avisar(t) { const e = $('toast'); e.textContent = t; e.style.bottom = $('aba-cifra').hidden ? '' : innerHeight - $('acorde').getBoundingClientRect().top + 12 + 'px'; e.classList.add('on'); clearTimeout(avisar.t); avisar.t = setTimeout(() => e.classList.remove('on'), 3500); }
+
+/* ---------- abas ---------- */
+const ABAS = ['cifra', 'partitura'];
+function abrir(q, foco) { if (q !== 'cifra') musica.pause(); for (const a of ABAS) { $('aba-' + a).hidden = a !== q; const t = $('tab-' + a); t.setAttribute('aria-selected', a === q); t.tabIndex = a === q ? 0 : -1; } document.body.dataset.aba = q; scrollTo(0, 0); if (foco) $('tab-' + q).focus({ preventScroll: true }); }
+const musica = new Audio(); musica.preload = 'none'; musica.preservesPitch = musica.webkitPreservesPitch = true;
+ABAS.forEach((a, i) => { const t = $('tab-' + a); t.onclick = () => abrir(a); t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); abrir(ABAS[1 - i], true); } }; });
+abrir('cifra');
+
+/* ---------- a música ---------- */
+let m, letra;
+try {
+  const id = location.hash.slice(1), { musicas } = await (await fetch('../data/repertorio.json')).json();
+  m = musicas.find((x) => x.id === id); if (!m) location.replace('index.html');
+  $('nome').textContent = m.titulo; document.title = 'Banda — ' + m.titulo + ' | Renascer Praise 26';
+  letra = await (await fetch('../' + m.letra)).json(); $('credito').textContent = letra.meta?.credito || '';
+} catch (e) { avisar('A música não carregou. Confira a internet e abra de novo.'); throw e; }
+
+/* ---------- letra: cada estrofe é uma parte ---------- */
+const LN = [], PARTES = []; let sec = null;
+for (const l of letra.lines) {
+  if (!l.text) { LN.push({ t: l.start }); sec = null; continue; }
+  if (!sec || l.estrofe) { sec = novo('section', 'parte'); $('cifraCorpo').append(sec); PARTES.push({ ini: Math.max(0, l.start - .6), t: l.start }); }
+  const p = novo('p', 'ln'), b = novo('button', '', l.text), x = { t: l.start, p }; b.type = 'button'; b.onclick = () => { seguirEm = 0; para(x.t); }; p.append(b); sec.append(p); LN.push(x);
+}
+let DUR = m.duracao, tempo = 0, linha = null, parte = -1, repetir = false, pronta = false, arrasta = false, seguirEm = 0, raf = 0, trava = null;
+const fimParte = (k) => PARTES[k + 1]?.ini ?? DUR, tocando = () => !musica.paused;
+function duracao(d) { DUR = d; $('mPos').max = d; $('mFim').textContent = mm(d); }
+duracao(DUR);
+function posicao(t, rolar) {
+  tempo = t; if (!arrasta) $('mPos').value = t; $('mPos').style.setProperty('--p', t / DUR * 100 + '%');
+  if ($('mT').textContent !== mm(t)) { $('mT').textContent = mm(t); $('mPos').setAttribute('aria-valuetext', mm(t) + ' de ' + mm(DUR)); }
+  parte = PARTES.findLastIndex((x) => x.ini <= t + .01); $('acAntes').disabled = parte < 0; $('acDepois').disabled = parte >= PARTES.length - 1;
+  const l = LN.findLast((x) => x.t <= t + .06)?.p || null; if (l === linha) return;
+  linha?.classList.remove('agora'); linha?.removeAttribute('aria-current'); linha = l; if (!l) return; l.classList.add('agora'); l.setAttribute('aria-current', 'true'); if (rolar) mostrarLinha();
+}
+function mostrarLinha() { if (!linha || performance.now() < seguirEm) return; const r = linha.getBoundingClientRect(), baixo = $('acorde').getBoundingClientRect().top; scrollBy({ top: r.top - 16 - Math.max(0, (baixo - 16 - r.height) * .3), behavior: calmo() ? 'auto' : 'smooth' }); }
+for (const q of ['touchmove', 'wheel']) addEventListener(q, (e) => { if (!e.target.closest?.('#acorde')) seguirEm = performance.now() + 4000; }, { passive: true }); // quem rola com o dedo lê em paz por 4 s
+let volta = -1; // a parte que está sendo repetida
+function quadro() { if (!tocando()) return; if (pronta && !musica.seeking) { let t = musica.currentTime; if (repetir && volta >= 0 && t >= fimParte(volta) - .05) musica.currentTime = t = PARTES[volta].ini; posicao(t, true); } raf = requestAnimationFrame(quadro); }
+function para(t) { if (pronta) musica.currentTime = t; posicao(t, true); if (repetir) volta = Math.max(0, parte); }
+musica.addEventListener('loadedmetadata', () => { duracao(musica.duration); musica.currentTime = tempo; pronta = true; });
+async function tocar() {
+  if (!musica.src) { pronta = false; musica.src = new URL('../' + m.audio, import.meta.url).href; } if (tempo >= DUR - .5) para(0);
+  $('mPlay').classList.add('carregando');
+  try { await musica.play(); seguirEm = 0; } catch (e) { if (e.name !== 'AbortError') { musica.removeAttribute('src'); avisar('A música não carregou. Confira a internet e toque de novo.'); } } finally { $('mPlay').classList.remove('carregando'); }
+}
+function estado() { const on = tocando(); $('mPlay').classList.toggle('on', on); $('mPlay').setAttribute('aria-label', on ? 'Pausar' : 'Tocar a música'); cancelAnimationFrame(raf); if (on) { quadro(); navigator.wakeLock?.request('screen').then((w) => { trava?.release(); trava = w; if (!tocando()) w.release(); }).catch(() => {}); } else { trava?.release(); trava = null; } }
+musica.addEventListener('play', estado); musica.addEventListener('pause', estado); musica.addEventListener('ended', () => { if (repetir && volta >= 0) { para(PARTES[volta].ini); tocar(); } else estado(); });
+$('mPlay').onclick = () => tocando() ? musica.pause() : tocar();
+$('mRep').onclick = () => { repetir = !repetir; volta = Math.max(0, parte); $('mRep').setAttribute('aria-pressed', repetir); if (repetir) avisar('Repetindo esta parte.'); };
+const VEL = [1, .75, .5]; $('mVel').onclick = () => { const v = VEL[(VEL.indexOf(musica.playbackRate) + 1) % 3]; musica.defaultPlaybackRate = musica.playbackRate = v; $('mVel').textContent = v * 100 + '%'; $('mVel').setAttribute('aria-label', 'Velocidade ' + v * 100 + '%'); };
+$('mPos').oninput = () => { arrasta = true; posicao(+$('mPos').value, true); }; $('mPos').onchange = () => { arrasta = false; para(+$('mPos').value); };
+$('acAntes').onclick = () => { const k = tempo - PARTES[parte].t > 3 ? parte : parte - 1; para(PARTES[k]?.t ?? 0); }; $('acDepois').onclick = () => para(PARTES[parte + 1].t);
+$('mClick').onclick = () => avisar('O click desta música chega junto com a cifra.');
+posicao(0, false);
