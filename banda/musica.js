@@ -1,5 +1,6 @@
 /* Banda: player das músicas que ainda não têm cifra. Mesma barra da Ele Fará; no lugar dos acordes, a letra sincronizada da área Vozes.
-   Quando a cifra de uma música chegar, ela ganha página própria e entra em PRONTAS (lista.js). */
+   Quando a cifra de uma música chegar, ela ganha página própria e entra em PRONTAS (faixas.js). */
+import { ligarFaixas } from './faixas.js';
 const $ = (id) => document.getElementById(id), novo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const mm = (t) => (t / 60 | 0) + ':' + String(t % 60 | 0).padStart(2, '0'), calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 addEventListener('hashchange', () => location.reload());
@@ -21,26 +22,30 @@ try {
   letra = await (await fetch('../' + m.letra)).json(); $('credito').textContent = letra.meta?.credito || '';
 } catch (e) { avisar('A música não carregou. Confira a internet e abra de novo.'); throw e; }
 
-/* ---------- letra: cada estrofe é uma parte ---------- */
-const LN = [], PARTES = []; let sec = null;
+/* ---------- letra: acende no centro, como em Vozes; cada estrofe é uma parte ---------- */
+const LN = [], PARTES = [], caixa = $('letra'); let nova = true;
+if (letra.lines[0].start > 3) letra.lines.unshift({ start: 0, text: '' });
 for (const l of letra.lines) {
-  if (!l.text) { LN.push({ t: l.start }); sec = null; continue; }
-  if (!sec || l.estrofe) { sec = novo('section', 'parte'); $('cifraCorpo').append(sec); PARTES.push({ ini: Math.max(0, l.start - .6), t: l.start }); }
-  const p = novo('p', 'ln'), b = novo('button', '', l.text), x = { t: l.start, p }; b.type = 'button'; b.onclick = () => { seguirEm = 0; para(x.t); }; p.append(b); sec.append(p); LN.push(x);
+  const p = novo('p', 'ln'), b = novo('button', '', l.text), x = { t: l.start, p };
+  if (!l.text) { p.classList.add('instrumental'); b.append(novo('i'), novo('i'), novo('i')); b.setAttribute('aria-label', 'Parte instrumental, ir para ' + mm(l.start)); nova = true; }
+  else if (nova || l.estrofe) { nova = false; p.classList.add('estrofe'); PARTES.push({ ini: Math.max(0, l.start - .6), t: l.start }); }
+  b.type = 'button'; b.onclick = () => { seguirEm = 0; para(x.t); }; p.append(b); $('cifraCorpo').append(p); LN.push(x);
 }
-let DUR = m.duracao, tempo = 0, linha = null, parte = -1, repetir = false, pronta = false, arrasta = false, seguirEm = 0, raf = 0, trava = null;
+let DUR = m.duracao, tempo = 0, linha = -1, parte = -1, repetir = false, pronta = false, arrasta = false, seguirEm = 0, raf = 0, trava = null;
 const fimParte = (k) => PARTES[k + 1]?.ini ?? DUR, tocando = () => !musica.paused;
 function duracao(d) { DUR = d; $('mPos').max = d; $('mFim').textContent = mm(d); }
 duracao(DUR);
 function posicao(t, rolar) {
   tempo = t; if (!arrasta) $('mPos').value = t; $('mPos').style.setProperty('--p', t / DUR * 100 + '%');
   if ($('mT').textContent !== mm(t)) { $('mT').textContent = mm(t); $('mPos').setAttribute('aria-valuetext', mm(t) + ' de ' + mm(DUR)); }
-  parte = PARTES.findLastIndex((x) => x.ini <= t + .01); $('acAntes').disabled = parte < 0; $('acDepois').disabled = parte >= PARTES.length - 1;
-  const l = LN.findLast((x) => x.t <= t + .06)?.p || null; if (l === linha) return;
-  linha?.classList.remove('agora'); linha?.removeAttribute('aria-current'); linha = l; if (!l) return; l.classList.add('agora'); l.setAttribute('aria-current', 'true'); if (rolar) mostrarLinha();
+  parte = PARTES.findLastIndex((x) => x.ini <= t + .01);
+  const k = LN.findLastIndex((x) => x.t <= t + .06); if (k === linha) return; linha = k;
+  LN.forEach((x, i) => { x.p.classList.toggle('agora', i === k); x.p.classList.toggle('foi', i < k); if (i === k) x.p.setAttribute('aria-current', 'true'); else x.p.removeAttribute('aria-current'); });
+  if (rolar) mostrarLinha();
 }
-function mostrarLinha() { if (!linha || performance.now() < seguirEm) return; const r = linha.getBoundingClientRect(), baixo = $('acorde').getBoundingClientRect().top; scrollBy({ top: r.top - 16 - Math.max(0, (baixo - 16 - r.height) * .3), behavior: calmo() ? 'auto' : 'smooth' }); }
-for (const q of ['touchmove', 'wheel']) addEventListener(q, (e) => { if (!e.target.closest?.('#acorde')) seguirEm = performance.now() + 4000; }, { passive: true }); // quem rola com o dedo lê em paz por 4 s
+function mostrarLinha(ja) { const p = LN[linha]?.p; if (!p || performance.now() < seguirEm) return; caixa.scrollTo({ top: p.offsetTop - caixa.clientHeight * .42 + p.offsetHeight / 2, behavior: ja || calmo() ? 'auto' : 'smooth' }); }
+addEventListener('resize', () => mostrarLinha(true));
+for (const q of ['touchmove', 'wheel']) caixa.addEventListener(q, () => { seguirEm = performance.now() + 4000; }, { passive: true }); // quem rola com o dedo lê em paz por 4 s
 let volta = -1; // a parte que está sendo repetida
 function quadro() { if (!tocando()) return; if (pronta && !musica.seeking) { let t = musica.currentTime; if (repetir && volta >= 0 && t >= fimParte(volta) - .05) musica.currentTime = t = PARTES[volta].ini; posicao(t, true); } raf = requestAnimationFrame(quadro); }
 function para(t) { if (pronta) musica.currentTime = t; posicao(t, true); if (repetir) volta = Math.max(0, parte); }
@@ -56,6 +61,6 @@ $('mPlay').onclick = () => tocando() ? musica.pause() : tocar();
 $('mRep').onclick = () => { repetir = !repetir; volta = Math.max(0, parte); $('mRep').setAttribute('aria-pressed', repetir); if (repetir) avisar('Repetindo esta parte.'); };
 const VEL = [1, .75, .5]; $('mVel').onclick = () => { const v = VEL[(VEL.indexOf(musica.playbackRate) + 1) % 3]; musica.defaultPlaybackRate = musica.playbackRate = v; $('mVel').textContent = v * 100 + '%'; $('mVel').setAttribute('aria-label', 'Velocidade ' + v * 100 + '%'); };
 $('mPos').oninput = () => { arrasta = true; posicao(+$('mPos').value, true); }; $('mPos').onchange = () => { arrasta = false; para(+$('mPos').value); };
-$('acAntes').onclick = () => { const k = tempo - PARTES[parte].t > 3 ? parte : parte - 1; para(PARTES[k]?.t ?? 0); }; $('acDepois').onclick = () => para(PARTES[parte + 1].t);
+$('acAntes').onclick = () => { seguirEm = 0; para(Math.max(0, tempo - 10)); }; $('acDepois').onclick = () => { seguirEm = 0; para(Math.min(DUR - 1, tempo + 10)); };
 $('mClick').onclick = () => avisar('O click desta música chega junto com a cifra.');
-posicao(0, false);
+posicao(0, false); mostrarLinha(true); ligarFaixas(m.id);

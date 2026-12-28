@@ -10,11 +10,13 @@
 <link rel="icon" type="image/png" href="../assets/images/favicon.png">
 <link rel="preload" href="../assets/fonts/geist-latin-5.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="teclado.css">
+<link rel="stylesheet" href="visual.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <header class="topo">
-  <a class="voltar" href="index.html" aria-label="Voltar às músicas da banda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
   <img src="../assets/images/marca-remember.webp" width="1200" height="305" alt="Renascer Praise XXVI — Remember">
+  <a class="voltar" href="index.html" aria-label="Voltar ao repertório da banda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Repertório</a>
 </header>
 
 <div class="titulo"><h1>Ele Fará</h1></div>
@@ -33,8 +35,10 @@
       <p class="baixo"><i class="cor-e"></i>Mão esquerda: <b id="acBaixo"></b><i class="cor-d"></i>Mão direita no teclado</p>
     </div>
     <p id="aviso" role="status"></p>
-    <div class="m-tempo"><span id="mT">0:00</span><input type="range" id="mPos" min="0" step="0.1" value="0" aria-label="Posição na música"><span id="mFim"></span><button type="button" id="mClick" class="m-lado" aria-pressed="false" aria-label="Click desligado"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7L20 21H4zM12 15l6-9M6 15h12"/></svg><span>Click</span></button></div>
-    <div class="m-botoes"><button type="button" id="mVel" class="m-lado" aria-label="Velocidade 100%">100%</button><button type="button" class="ico" id="acAntes" aria-label="Acorde anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="mPlay" aria-label="Tocar a música"><svg class="i-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l11.6-7.4a1 1 0 0 0 0-1.8L8.5 3.7A1 1 0 0 0 7 4.6z"/></svg><svg class="i-pausa" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></svg></button><button type="button" class="ico" id="acDepois" aria-label="Próximo acorde"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" id="mRep" class="m-lado" aria-pressed="false">Repetir parte</button></div>
+    <p class="m-nome" aria-hidden="true"></p>
+    <div class="m-tempo"><span id="mT">0:00</span><input type="range" id="mPos" min="0" step="0.1" value="0" aria-label="Posição na música"><span id="mFim"></span></div>
+    <div class="m-botoes"><button type="button" class="ico" id="fxAntes" aria-label="Música anterior" disabled><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M19 20 9 12l10-8v16Z"/><path d="M5 19V5"/></svg></button><button type="button" class="ico" id="acAntes" aria-label="Acorde anterior"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="mPlay" aria-label="Tocar a música"><svg class="i-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.3-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg><svg class="i-pausa" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg></button><button type="button" class="ico" id="acDepois" aria-label="Próximo acorde"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ico" id="fxDepois" aria-label="Próxima música" disabled><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/></svg></button></div>
+    <div class="m-pe"><button type="button" id="mVel" aria-label="Velocidade 100%">100%</button><button type="button" id="mRep" aria-pressed="false" aria-label="Repetir esta parte" title="Repetir esta parte"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button><button type="button" id="mClick" aria-pressed="false" aria-label="Click desligado"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7L20 21H4zM12 15l6-9M6 15h12"/></svg><span>Click</span></button></div>
   </div>
 </section>
 
@@ -111,5 +115,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module" src="cifra.js"></script>
+<script type="module">import { ligarFaixas } from './faixas.js'; ligarFaixas('ele-fara');</script>
 </body>
 </html>
