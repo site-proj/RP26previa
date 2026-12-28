@@ -23,6 +23,19 @@ try {
   letra = await (await fetch('../' + m.letra)).json(); $('credito').textContent = letra.meta?.credito || '';
 } catch (e) { avisar('A música não carregou. Confira a internet e abra de novo.'); throw e; }
 
+/* ---------- partitura: as páginas só carregam quando a pessoa abre a aba ---------- */
+if (m.partitura) {
+  const { paginas, largura, altura } = m.partitura, f = $('folhas'), b = $('bxPartitura'), l = novo('a');
+  $('semPartitura').hidden = true; $('temPartitura').hidden = false; $('nPaginas').textContent = paginas + (paginas === 1 ? ' página' : ' páginas');
+  for (let i = 1; i <= paginas; i++) { const g = novo('img'); g.dataset.src = `partitura/${m.id}/p${i}.webp`; g.width = largura; g.height = altura; g.alt = `Partitura de ${m.titulo}, página ${i} de ${paginas}`; f.append(g); }
+  $('tab-partitura').addEventListener('click', carregarFolhas); $('tab-cifra').addEventListener('keydown', () => setTimeout(carregarFolhas));
+  function carregarFolhas() { if (!$('aba-partitura').hidden) f.querySelectorAll('img[data-src]').forEach((g) => { g.src = g.dataset.src; g.removeAttribute('data-src'); }); }
+  l.href = `../assets/pdf/${m.id}-partitura.pdf`; l.download = m.titulo + ' - Partitura.pdf'; l.append(...b.childNodes); b.replaceWith(l);
+  let z = innerWidth < 700 ? 1.5 : 1;
+  const zoom = (n) => { const c = f.scrollWidth ? (f.scrollLeft + f.clientWidth / 2) / f.scrollWidth : 0; z = Math.min(3, Math.max(1, n)); f.style.setProperty('--z', z); $('zMenos').disabled = z <= 1; $('zMais').disabled = z >= 3; $('zValor').textContent = Math.round(z * 100) + '%'; if (c) f.scrollLeft = c * f.scrollWidth - f.clientWidth / 2; };
+  $('zMenos').onclick = () => zoom(z - .25); $('zMais').onclick = () => zoom(z + .25); zoom(z);
+}
+
 /* ---------- letra: acende no centro, como em Vozes; cada estrofe é uma parte ---------- */
 const LN = [], PARTES = [], caixa = $('letra'); let nova = true;
 if (letra.lines[0].start > 3) letra.lines.unshift({ start: 0, text: '' });

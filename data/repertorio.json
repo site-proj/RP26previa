@@ -59,7 +59,12 @@
         "tenor": "assets/audio/naipes/03-conheco-o-nome-tenor.mp3?v=2"
       },
       "duracao": 353,
-      "capaLarga": "assets/images/covers/wide/03-conheco-o-nome.webp"
+      "capaLarga": "assets/images/covers/wide/03-conheco-o-nome.webp",
+      "partitura": {
+        "paginas": 2,
+        "largura": 2124,
+        "altura": 3006
+      }
     },
     {
       "id": "com-teu-fogo",
@@ -89,7 +94,12 @@
         "tenor": "assets/audio/naipes/05-zero-chance-tenor.mp3?v=2"
       },
       "duracao": 224,
-      "capaLarga": "assets/images/covers/wide/05-zero-chance.webp"
+      "capaLarga": "assets/images/covers/wide/05-zero-chance.webp",
+      "partitura": {
+        "paginas": 1,
+        "largura": 2124,
+        "altura": 3006
+      }
     },
     {
       "id": "aquele",
@@ -104,7 +114,12 @@
         "tenor": "assets/audio/naipes/06-aquele-tenor.mp3?v=2"
       },
       "duracao": 313,
-      "capaLarga": "assets/images/covers/wide/06-aquele.webp"
+      "capaLarga": "assets/images/covers/wide/06-aquele.webp",
+      "partitura": {
+        "paginas": 7,
+        "largura": 2124,
+        "altura": 3006
+      }
     },
     {
       "id": "plano-perfeito",
@@ -149,7 +164,12 @@
         "tenor": "assets/audio/naipes/10-deus-do-sobrenatural-tenor.mp3?v=2"
       },
       "duracao": 375,
-      "capaLarga": "assets/images/covers/wide/10-deus-do-sobrenatural.webp"
+      "capaLarga": "assets/images/covers/wide/10-deus-do-sobrenatural.webp",
+      "partitura": {
+        "paginas": 2,
+        "largura": 2124,
+        "altura": 3006
+      }
     },
     {
       "id": "a-ti-a-honra",

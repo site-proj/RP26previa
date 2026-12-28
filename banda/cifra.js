@@ -57,7 +57,7 @@ const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- teclado do acorde: a mão direita em duas oitavas, com o nome escrito na tecla ---------- */
 const INI = 60, FIM = 83, PRETAS = [1, 3, 6, 8, 10], NS = 'http://www.w3.org/2000/svg', svg = $('mini'), teclas = {}, INV = ['Fundamental', '1ª inversão', '2ª inversão', '3ª inversão']; let inv = 0, aberto = null;
 { let x = 0; const pretas = []; for (let m = INI; m <= FIM; m++) { const g = document.createElementNS(NS, 'g'), r = document.createElementNS(NS, 'rect'), t = document.createElementNS(NS, 'text'), p = PRETAS.includes(m % 12);
-    r.setAttribute('x', p ? x - 8 : x + 1); r.setAttribute('width', p ? 16 : 24); r.setAttribute('height', p ? 52 : 88); r.setAttribute('rx', 2.5); t.setAttribute('x', p ? x : x + 13); t.setAttribute('y', p ? 45 : 81); g.setAttribute('class', p ? 'tp' : 'tb'); g.append(r, t); teclas[m] = g; if (p) pretas.push(g); else { svg.append(g); x += 26; } }
+    r.setAttribute('x', p ? x - 8 : x + 1); r.setAttribute('width', p ? 16 : 24); r.setAttribute('height', p ? 52 : 88); r.setAttribute('rx', 2.5); t.setAttribute('x', p ? x : x + 13); t.setAttribute('y', p ? 45 : 81); g.setAttribute('class', p ? 'tp' : 'tb'); g.append(r, t); g.dataset.m = m; teclas[m] = g; if (p) pretas.push(g); else { svg.append(g); x += 26; } }
   svg.append(...pretas); svg.setAttribute('viewBox', `0 0 ${x} 88`); }
 INV.forEach((n, k) => { const b = novo('button', '', n); b.type = 'button'; b.onclick = () => { inv = k; desenhar(); tocarAcorde(); }; $('invs').append(b); });
 function desenhar() { // o acorde aberto, na inversão escolhida
@@ -141,15 +141,32 @@ $('mClick').onclick = () => { mudarClick((click + 1) % 3); avisar(['Click deslig
 
 /* ---------- som: o mesmo piano do teclado ---------- */
 let ctx, ligando, piano, pedido = 0;
+function notasDosAcordes() { return [...new Set(lista.flatMap((x) => [x.baixo.m, ...x.inv.flat().map((y) => y.m)]))]; }
+async function ligarPiano() {
+  ctx ??= new AudioContext(); if (ctx.state !== 'running') ctx.resume();
+  ligando ??= import('./piano.js').then((p) => { const g = ctx.createGain(); g.gain.value = .6; g.connect(ctx.destination); return p.ligar(ctx, g, notasDosAcordes()); });
+  try { piano = await ligando; } catch (e) { ligando = null; throw e; }
+}
 async function tocarAcorde() {
-  const a = aberto, n = ++pedido; if (!a) return; ctx ??= new AudioContext(); if (ctx.state !== 'running') ctx.resume();
-  const todas = [...new Set(lista.flatMap((x) => [x.baixo.m, ...x.inv.flat().map((y) => y.m)]))];
-  ligando ??= import('./piano.js').then((p) => { const g = ctx.createGain(); g.gain.value = .6; g.connect(ctx.destination); return p.ligar(ctx, g, todas); });
+  const a = aberto, n = ++pedido; if (!a) return;
   if (!piano) $('acOuvir').classList.add('carregando');
-  try { piano = await ligando; } catch (e) { ligando = null; if (n === pedido) avisar('O som não carregou. Confira a internet e toque de novo.'); return; } finally { $('acOuvir').classList.remove('carregando'); }
+  try { await ligarPiano(); } catch (e) { if (n === pedido) avisar('O som não carregou. Confira a internet e toque de novo.'); return; } finally { $('acOuvir').classList.remove('carregando'); }
   if (n !== pedido || aba !== 'cifra' || !aberto) return;
   piano.calar(); const t = ctx.currentTime + .03; const q = a.inv[Math.min(inv, a.inv.length - 1)]; piano.nota(a.baixo.m, t, 2.4, .7); q.forEach((x, i) => piano.nota(x.m, t + .012 * (i + 1), 2.4, .55)); clearInterval(tocarAcorde.r); let v = 0; tocarAcorde.r = setInterval(() => { piano.cuidar(); if (++v > 60) clearInterval(tocarAcorde.r); }, 50);
 }
+/* o tecladinho do acorde também toca: um ou mais dedos, e dá para deslizar */
+const dedos = new Map(), teclaEm = (e) => { const g = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#mini g'); return g ? +g.dataset.m : null; };
+async function apertar(id, m) {
+  if (dedos.get(id) === m) return; soltar(id); if (m == null) { dedos.set(id, null); return; } dedos.set(id, m); teclas[m].classList.add('dedo');
+  try { await ligarPiano(); } catch (e) { avisar('O som não carregou. Confira a internet e toque de novo.'); return; } if (dedos.get(id) === m) piano.apertar(m);
+}
+function soltar(id) { const m = dedos.get(id); dedos.delete(id); if (m == null || [...dedos.values()].includes(m)) return; teclas[m].classList.remove('dedo'); piano?.largar(m); }
+svg.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) { /* */ } apertar(e.pointerId, teclaEm(e)); });
+svg.addEventListener('pointermove', (e) => { if (dedos.has(e.pointerId)) apertar(e.pointerId, teclaEm(e)); });
+for (const q of ['pointerup', 'pointercancel', 'lostpointercapture']) svg.addEventListener(q, (e) => soltar(e.pointerId));
+svg.addEventListener('contextmenu', (e) => e.preventDefault());
+// as notas dos acordes já ficam prontas enquanto a pessoa lê, para o primeiro toque soar na hora
+{ const antes = () => { if (!navigator.connection?.saveData) import('./piano.js').then((p) => p.preparar(notasDosAcordes())).catch(() => {}); }; 'requestIdleCallback' in window ? requestIdleCallback(antes, { timeout: 2500 }) : setTimeout(antes, 1200); }
 function avisar(t) { const e = $('toast'); e.textContent = t; e.style.bottom = aba === 'cifra' ? innerHeight - $('acorde').getBoundingClientRect().top + 12 + 'px' : ''; /* acima da barra, para não cobrir o botão de tocar */ e.classList.add('on'); clearTimeout(avisar.t); avisar.t = setTimeout(() => e.classList.remove('on'), 3500); }
 
 /* ---------- abas ---------- */
