@@ -63,6 +63,7 @@ $('mRep').onclick = () => { repetir = !repetir; volta = Math.max(0, parte); $('m
 const VEL = [1, .75, .5]; $('mVel').onclick = () => { const v = VEL[(VEL.indexOf(musica.playbackRate) + 1) % 3]; musica.defaultPlaybackRate = musica.playbackRate = v; $('mVel').textContent = v * 100 + '%'; $('mVel').setAttribute('aria-label', 'Velocidade ' + v * 100 + '%'); };
 $('mPos').oninput = () => { arrasta = true; posicao(+$('mPos').value, true); }; $('mPos').onchange = () => { arrasta = false; para(+$('mPos').value); };
 $('acAntes').onclick = () => { seguirEm = 0; para(Math.max(0, tempo - 10)); }; $('acDepois').onclick = () => { seguirEm = 0; para(Math.min(DUR - 1, tempo + 10)); };
+document.querySelectorAll('.baixas button').forEach((b) => { b.onclick = () => avisar(b.dataset.b + ' desta música ainda não chegou.'); });
 $('mClick').onclick = () => avisar('O click desta música chega junto com a cifra.');
 posicao(0, false); mostrarLinha(true); ligarFaixas(m.id);
 ligarEstudo(m.id, m.titulo, musica, para, tocar);

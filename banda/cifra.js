@@ -159,7 +159,6 @@ function abrir(q, foco) {
   if (aba === 'teclado' && $('play').getAttribute('aria-label') === 'Pausar') $('play').click();
   if (aba === 'cifra') { fecharAcorde(); musica.pause(); }
   aba = q; document.body.dataset.aba = q;
-  { const p = q === 'partitura', b = $('baixar'); b.href = '../assets/pdf/ele-fara-' + (p ? 'partitura' : 'cifra') + '.pdf'; b.download = 'Ele Fará - ' + (p ? 'Partitura' : 'Cifra') + '.pdf'; b.lastElementChild.textContent = p ? 'Baixar partitura' : 'Baixar cifra'; }
   for (const a of ABAS) { $('aba-' + a).hidden = a !== q; const t = $('tab-' + a); if (t) { t.setAttribute('aria-selected', a === q); t.tabIndex = a === q || (q === 'teclado' && a === 'cifra') ? 0 : -1; } }
   if (q === 'teclado') { teclado ??= import('./teclado.js').catch(() => { teclado = null; avisar('O teclado não carregou. Confira a internet e tente de novo.'); }); teclado.then(() => dispatchEvent(new Event('resize'))); }
   if (q === 'partitura') document.querySelectorAll('#folhas img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });

@@ -73,6 +73,12 @@ body[data-aba="teclado"] .st-bt,body.deitado .linha-abas{display:none}
 @media (orientation:landscape) and (max-height:500px){.linha-abas{margin:4px 20px}.linha-abas .abas{margin:0}.so-letra .nota{display:none}}
 @media (prefers-reduced-motion:reduce){.folha-status{animation:none}}
 
-/* baixar a cifra ou a partitura em PDF, conforme a aba */
-.baixar{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 6px;color:var(--texto);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}.baixar svg{color:var(--acesa)}
-@media (min-width:900px) and (min-height:501px){.voltar{margin-left:auto}.baixar{margin-left:12px;padding:0 16px 0 12px;border:1px solid rgba(242,213,190,.14);border-radius:999px;background:rgba(29,20,17,.55);font-weight:600}}
+/* baixar a cifra e a partitura em PDF: logo abaixo das abas */
+.baixas{display:flex;gap:8px;margin:0 20px 10px}.baixas>*{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:46px;padding:0 8px;border:1px solid var(--laranja);border-radius:999px;background:rgba(232,120,66,.14);color:var(--texto);font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .12s var(--solta),background .14s}
+.baixas svg{flex:none;color:var(--acesa)}.baixas>*:active{transform:scale(.97)}.baixas [aria-disabled]{border-color:rgba(255,255,255,.2);background:none;color:rgba(255,255,255,.55)}.baixas [aria-disabled] svg{color:inherit}
+body[data-aba="teclado"] .baixas,body.deitado .baixas{display:none}
+@media (hover:hover) and (pointer:fine){.baixas a:hover{background:rgba(232,120,66,.28)}}
+@media (min-width:700px) and (min-height:501px){.baixas>*{flex:none;padding:0 20px 0 16px}}
+@media (min-width:900px) and (min-height:501px){.voltar{margin-left:auto}.baixas{margin:0 64px 12px}}
+@media (max-width:359px){.baixas>*{font-size:13px;gap:5px}.abas button{padding:0 11px}}
+@media (orientation:landscape) and (max-height:500px){.linha-abas{margin-right:330px}.baixas{position:absolute;top:6px;right:14px;margin:0}.baixas>*{flex:none;height:40px;padding:0 14px;font-size:13px}.so-letra .linha-abas{margin-right:20px}}
