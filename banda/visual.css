@@ -72,3 +72,7 @@ body[data-aba="teclado"] .st-bt,body.deitado .linha-abas{display:none}
 @media (min-width:900px) and (min-height:501px){.linha-abas{margin:14px 64px 10px}.linha-abas .abas{margin:0}.st-bt{margin-left:0}}
 @media (orientation:landscape) and (max-height:500px){.linha-abas{margin:4px 20px}.linha-abas .abas{margin:0}.so-letra .nota{display:none}}
 @media (prefers-reduced-motion:reduce){.folha-status{animation:none}}
+
+/* baixar a cifra ou a partitura em PDF, conforme a aba */
+.baixar{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 6px;color:var(--texto);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}.baixar svg{color:var(--acesa)}
+@media (min-width:900px) and (min-height:501px){.voltar{margin-left:auto}.baixar{margin-left:12px;padding:0 16px 0 12px;border:1px solid rgba(242,213,190,.14);border-radius:999px;background:rgba(29,20,17,.55);font-weight:600}}

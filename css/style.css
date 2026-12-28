@@ -2361,3 +2361,10 @@ html.abertura-anim:not(.intro-on) .home.com-arte .acesso:not(.entrou) { --ini: 1
 @media (max-width: 374px) and (orientation: portrait) { #btnToolsF .ico { display: none; } .player__foot .status-btn { padding: 0 8px 0 10px; } }
 /* bolinhas do trecho instrumental só se mexem com a música tocando */
 .app:not(.is-playing) .lyric--instrumental.is-active .dots i { animation: none; }
+
+/* Baixar a letra em PDF: no topo do player, ao lado do Repertório */
+.baixar { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--w-100); font-size: .94rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.baixar .ico { width: 20px; height: 20px; color: var(--gold); }
+body.em-player .baixar:not([hidden]) { display: inline-flex; }
+.app.is-immersive .baixar { display: none !important; }
+@media (min-width: 768px) { .baixar { order: 1; min-height: 36px; padding: 0 14px 0 12px; border: 1px solid rgba(242, 213, 190, .14); border-radius: 999px; background: rgba(29, 20, 17, .55); font-size: .92rem; font-weight: 600; } .topbar__meta { order: 0; } }
