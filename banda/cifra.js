@@ -115,7 +115,7 @@ function para(t) { tempo = t; if (pronta) musica.currentTime = t; ev = -2; segui
 async function tocar(troca) {
   if (!troca) fecharAcorde(); pedido++; piano?.calar(); if (!musica.src) fonte();
   if (tempo >= DUR - .5) tempo = 0; $('mPlay').classList.add('carregando'); if (pronta) musica.currentTime = tempo;
-  try { await musica.play(); seguirEm = 0; } catch (e) { if (e.name !== 'AbortError') { musica.removeAttribute('src'); if (click) mudarClick(0); avisar('A música não carregou. Confira a internet e toque de novo.'); } } finally { $('mPlay').classList.remove('carregando'); }
+  try { await musica.play(); seguirEm = 0; } catch (e) { if (!['AbortError', 'NotAllowedError'].includes(e.name)) { musica.removeAttribute('src'); if (click) mudarClick(0); avisar('A música não carregou. Confira a internet e toque de novo.'); } } finally { $('mPlay').classList.remove('carregando'); }
 }
 function estado() { const on = tocando(); $('mPlay').setAttribute('aria-label', on ? 'Pausar' : 'Tocar a música'); $('mPlay').classList.toggle('on', on); cancelAnimationFrame(raf); if (on) { quadro(); navigator.wakeLock?.request('screen').then((w) => { trava?.release(); trava = w; if (!tocando()) w.release(); }).catch(() => {}); } else { trava?.release(); trava = null; } }
 musica.addEventListener('play', estado); musica.addEventListener('pause', estado); musica.addEventListener('ended', () => { if (repetir) { para(VOLTAS[volta].ini); tocar(); } else estado(); });
@@ -172,3 +172,4 @@ function zoom(n) { const c = (folhas.scrollLeft + folhas.clientWidth / 2) / folh
 $('zMenos').onclick = () => zoom(z - .25); $('zMais').onclick = () => zoom(z + .25); zoom(z);
 
 posicao(EV[0].t, false); abrir(location.hash.slice(1));
+import('./estado.js').then((e) => e.ligarEstudo('ele-fara', 'Ele Fará', musica, para, tocar)).catch(() => {});

@@ -58,3 +58,17 @@ html{background:var(--fundo)}body{background:none}
 @media (orientation:landscape) and (max-height:500px){.topo{height:44px;padding-top:0}.titulo{padding-top:0}.abas{margin:4px 20px}#acorde{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 16px;border-radius:16px 16px 0 0}.m-botoes{gap:4px}.m-pe{padding:0}.m-tempo input{height:36px}body:not(.so-letra) #aba-cifra{padding-bottom:100px}.so-letra .titulo{position:absolute;top:8px;left:50%;transform:translateX(-50%)}.so-letra #cifraCorpo{padding-top:16dvh}}
 @media (max-width:359px){#mVel::before{content:""}}
 @media (prefers-reduced-motion:reduce){#mPlay,#mPlay::after,#mVel::after{animation:none!important}#mPlay::after,#mVel::after{display:none}.so-letra .ln{transition:none}}
+
+/* status da música, ao lado das abas, e o painel dele */
+.linha-abas{display:flex;align-items:center;gap:6px;margin:12px 20px 8px}.linha-abas .abas{margin:0;max-width:none}.so-letra .titulo{display:flex;align-items:center;justify-content:space-between}.nota{margin:0}
+.st-bt{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;margin-left:auto;padding:0 10px 0 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:rgba(255,255,255,.8);font-size:13px;font-weight:600;white-space:nowrap}.st-bt::after{content:"";position:absolute;inset:-4px 0}
+.st-bt[data-estado="estudo"]{color:var(--acesa);border-color:rgba(255,90,42,.6)}.st-bt[data-estado="estudada"]{color:#7be0a4;border-color:rgba(123,224,164,.55)}
+body[data-aba="teclado"] .st-bt,body.deitado .linha-abas{display:none}
+.folha-fundo{position:fixed;inset:0;z-index:65;background:rgba(10,7,6,.6)}.folha-status{position:fixed;z-index:66;left:0;right:0;bottom:0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border-top:1px solid rgba(255,255,255,.1);background:#1d1411;animation:folhaEntra .3s var(--solta)}
+.folha-status h2{margin:0;font-size:22px;font-weight:800}.folha-status p{margin:2px 0 10px;color:rgba(255,255,255,.72)}.folha-status div{display:grid}.folha-status [data-e]{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px;text-align:left}
+.folha-status i{width:22px;height:22px;border:2px solid rgba(255,255,255,.4);border-radius:50%}.folha-status [aria-checked="true"] i{border:7px solid var(--laranja)}
+.folha-status .salvar{width:100%;min-height:56px;margin-top:16px;border-radius:999px;background:var(--laranja);color:var(--tinta);font-size:17.5px;font-weight:700}.folha-status small{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--suave)}
+@media (min-width:768px){.folha-status{left:50%;right:auto;bottom:auto;top:50%;width:min(440px,calc(100vw - 40px));transform:translate(-50%,-50%);border:1px solid rgba(242,213,190,.2);border-radius:22px;animation:none}}
+@media (min-width:900px) and (min-height:501px){.linha-abas{margin:14px 64px 10px}.linha-abas .abas{margin:0}.st-bt{margin-left:0}}
+@media (orientation:landscape) and (max-height:500px){.linha-abas{margin:4px 20px}.linha-abas .abas{margin:0}.so-letra .nota{display:none}}
+@media (prefers-reduced-motion:reduce){.folha-status{animation:none}}

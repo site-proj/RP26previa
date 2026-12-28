@@ -1,6 +1,7 @@
 /* Banda: player das músicas que ainda não têm cifra. Mesma barra da Ele Fará; no lugar dos acordes, a letra sincronizada da área Vozes.
    Quando a cifra de uma música chegar, ela ganha página própria e entra em PRONTAS (faixas.js). */
 import { ligarFaixas } from './faixas.js';
+import { ligarEstudo } from './estado.js';
 const $ = (id) => document.getElementById(id), novo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const mm = (t) => (t / 60 | 0) + ':' + String(t % 60 | 0).padStart(2, '0'), calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 addEventListener('hashchange', () => location.reload());
@@ -53,7 +54,7 @@ musica.addEventListener('loadedmetadata', () => { duracao(musica.duration); musi
 async function tocar() {
   if (!musica.src) { pronta = false; musica.src = new URL('../' + m.audio, import.meta.url).href; } if (tempo >= DUR - .5) para(0);
   $('mPlay').classList.add('carregando');
-  try { await musica.play(); seguirEm = 0; } catch (e) { if (e.name !== 'AbortError') { musica.removeAttribute('src'); avisar('A música não carregou. Confira a internet e toque de novo.'); } } finally { $('mPlay').classList.remove('carregando'); }
+  try { await musica.play(); seguirEm = 0; } catch (e) { if (!['AbortError', 'NotAllowedError'].includes(e.name)) { musica.removeAttribute('src'); avisar('A música não carregou. Confira a internet e toque de novo.'); } } finally { $('mPlay').classList.remove('carregando'); }
 }
 function estado() { const on = tocando(); $('mPlay').classList.toggle('on', on); $('mPlay').setAttribute('aria-label', on ? 'Pausar' : 'Tocar a música'); cancelAnimationFrame(raf); if (on) { quadro(); navigator.wakeLock?.request('screen').then((w) => { trava?.release(); trava = w; if (!tocando()) w.release(); }).catch(() => {}); } else { trava?.release(); trava = null; } }
 musica.addEventListener('play', estado); musica.addEventListener('pause', estado); musica.addEventListener('ended', () => { if (repetir && volta >= 0) { para(PARTES[volta].ini); tocar(); } else estado(); });
@@ -64,3 +65,4 @@ $('mPos').oninput = () => { arrasta = true; posicao(+$('mPos').value, true); }; 
 $('acAntes').onclick = () => { seguirEm = 0; para(Math.max(0, tempo - 10)); }; $('acDepois').onclick = () => { seguirEm = 0; para(Math.min(DUR - 1, tempo + 10)); };
 $('mClick').onclick = () => avisar('O click desta música chega junto com a cifra.');
 posicao(0, false); mostrarLinha(true); ligarFaixas(m.id);
+ligarEstudo(m.id, m.titulo, musica, para, tocar);

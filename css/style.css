@@ -2245,14 +2245,14 @@ html.intro-on .home__marca > * { opacity: 0; }
 .acesso__txt small { font: 400 14px/1.2 var(--font); letter-spacing: 0; }
 .home.com-arte .home__actions #homeHint { background: var(--laranja); color: var(--grafite); border: 1px solid var(--laranja); animation: none; box-shadow: 0 14px 34px -16px rgba(239, 128, 69, .6); }
 .home.com-arte .home__actions #homeHint::after { content: none; }
-.home.com-arte .home__actions #homeBanda { background: var(--grafite) linear-gradient(180deg, rgba(81, 48, 35, .42), rgba(81, 48, 35, .12)); color: var(--marfim); border: 1px solid rgba(239, 128, 69, .7); }
+.home.com-arte .home__actions #homeBanda { background: var(--laranja); color: var(--grafite); border: 1px solid var(--laranja); box-shadow: 0 14px 34px -16px rgba(239, 128, 69, .6); }
 .home.com-arte #homeBanda > .ico:first-child { color: var(--laranja); }
-.home.com-arte #homeBanda small { color: rgba(245, 232, 214, .76); }
+.home.com-arte #homeBanda small { color: inherit; }
 .home.com-arte .home__actions .acesso:active { transform: scale(.97); }
 .home.com-arte .acesso:focus-visible { outline: 2px solid var(--marfim); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
   .home.com-arte .home__actions #homeHint:hover { background: #F39460; transform: none; }
-  .home.com-arte .home__actions #homeBanda:hover { background-color: var(--marrom); border-color: var(--laranja); }
+  .home.com-arte .home__actions #homeBanda:hover { background: #F39460; }
   .home.com-arte .home__actions .acesso:active { transform: scale(.97); }
 }
 @media (min-width: 700px) {
@@ -2298,7 +2298,7 @@ html .home.com-arte .home__actions #homeHint:not(.entrou), html .home.com-arte .
 html .home.com-arte .home__actions a#homeBanda:not(.entrou) { --ini2: 160ms; animation-delay: calc(var(--ini, 0ms) + 160ms); }
 .home.com-arte .home__actions .acesso:not(.entrou)::before { content: ""; position: absolute; z-index: 1; left: 0; top: -10%; width: 42%; height: 120%; pointer-events: none; transform: translateX(-130%) skewX(-18deg);
   background: linear-gradient(90deg, rgba(255, 243, 224, 0), rgba(255, 243, 224, .62) 50%, rgba(255, 243, 224, 0)); animation: brilhoPassa 1000ms cubic-bezier(.45, 0, .35, 1) calc(var(--ini, 0ms) + var(--ini2, 0ms) + 600ms) both; }
-.home.com-arte .home__actions a#homeBanda:not(.entrou)::before { background: linear-gradient(90deg, rgba(255, 214, 180, 0), rgba(255, 214, 180, .34) 50%, rgba(255, 214, 180, 0)); }
+.home.com-arte .home__actions a#homeBanda:not(.entrou)::before { background: linear-gradient(90deg, rgba(255, 243, 224, 0), rgba(255, 243, 224, .62) 50%, rgba(255, 243, 224, 0)); }
 .acesso:not(.entrou) .modulo--ondas g { animation: ondaEntra 500ms cubic-bezier(.22, 1, .36, 1) var(--inim, 0ms) both; }
 .acesso.toca .modulo--ondas g { animation: ondaToca 460ms ease-in-out both; }
 .acesso:not(.entrou) .modulo--teclas .luz, .acesso.toca .modulo--teclas .luz { animation: teclaAcende 320ms ease-out var(--inim, 0ms) both; }

@@ -11,13 +11,12 @@
 <link rel="preload" href="../assets/fonts/geist-latin-5.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <script>if (/^#(cifra|teclado|partitura)$/.test(location.hash)) location.replace('ele-fara.html' + location.hash); // links antigos da Ele Fará</script>
-<style>a.home__up{display:grid;place-items:center}a.home-song{text-decoration:none;color:inherit}
-/* aqui não há player embaixo nem barra de progresso nas linhas */
-html .home.area-vozes{bottom:0}html .home.area-vozes .home-song{grid-template-columns:34px minmax(0,1fr) 52px 44px}
-@media (max-width:899px){html .home.area-vozes .home-song{grid-template-columns:22px minmax(0,1fr) 44px;grid-template-areas:"lead main go"}}</style>
+<style>a.home__up{display:grid;place-items:center}
+/* aqui não há player embaixo */
+html .home.area-vozes{bottom:0}</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.3-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-teclas" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 14v6M15 14v6"/><path fill="currentColor" d="M8 4h2v9H8zM14 4h2v9h-2z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-4"/><path d="M10 20v-8"/><path d="M15 20v-12"/><path d="M20 20V4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#100B09" stroke-width="2.4"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.3-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M12 20h.01"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-teclas" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 14v6M15 14v6"/><path fill="currentColor" d="M8 4h2v9H8zM14 4h2v9h-2z"/></symbol></svg>
 <section class="home com-arte pos-ok area-vozes is-listed is-up luz-off" id="home" style="--p:1" aria-label="Área da banda">
   <div class="home__bar" id="homeBar">
     <a class="home__up" href="../" aria-label="Voltar ao início"><svg class="ico"><use href="#i-chevron-left"/></svg></a>
@@ -25,17 +24,80 @@ html .home.area-vozes{bottom:0}html .home.area-vozes .home-song{grid-template-co
   </div>
   <div class="home__list">
     <div class="vz-head"><span class="vz-head__selo"><svg class="ico" aria-hidden="true"><use href="#i-teclas"/></svg>Área</span><h1 class="vz-head__tit">Banda</h1><p class="vz-head__sub">Cifra e partitura · <span id="total"></span></p></div>
-    <div class="rep">
-      <div class="rep__head">
-        <h2 class="home__title rep__title">Repertório <span id="homeCount"></span></h2>
-        <label class="search search--home"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar música da banda</span><input id="busca" type="search" placeholder="Buscar música" autocomplete="off" enterkeyhint="search"></label>
-      </div>
-    </div>
-    <ol class="home__songs" id="lista"></ol>
-    <p class="home__empty" id="vazio" hidden>Nenhuma música encontrada.</p>
-    <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="../assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div></footer>
+    <div class="rep-topo" id="repTopo">
+          <button class="rep-cont" id="repCont" type="button" hidden>
+            <img class="rep-cont__foto" id="repContFoto" alt="" width="960" height="400" decoding="async">
+            <span class="rep-cont__txt">
+              <span class="rep-cont__lbl">Continue de onde parou</span>
+              <strong class="rep-cont__nome" id="repContNome"></strong>
+              <span class="rep-cont__linha"><span class="rep-cont__barra" aria-hidden="true"><i id="repContBarra"></i></span><span class="rep-cont__tempo" id="repContTempo"></span></span>
+              <span class="rep-cont__btn"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Continuar ensaio</span>
+            </span>
+          </button>
+          <button class="prog-card" id="progCard" type="button" aria-label="Meu progresso">
+            <svg class="ico prog-card__ico" aria-hidden="true"><use href="#i-bars"/></svg>
+            <span class="prog-card__txt"><strong>Meu progresso</strong><span class="prog-card__sub" data-prog="sub">0 de 0 estudadas</span><span class="prog-card__bar" aria-hidden="true"><i data-prog="bar"></i></span></span>
+            <span class="prog-card__pct" data-prog="pct">0%</span>
+            <span class="prog-card__anel" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="pa-bg" cx="24" cy="24" r="20"/><circle class="pa-fg" data-prog="anel" cx="24" cy="24" r="20"/></svg><b data-prog="pct">0%</b></span>
+            <span class="prog-card__nums"><span data-prog="sub">0 de 0 estudadas</span><span><b data-cnt="estudo">0</b> em estudo</span><span><b data-cnt="">0</b> para começar</span></span>
+            <svg class="ico prog-card__go" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+        <div class="rep" id="repertorio">
+          <div class="rep__head">
+            <h2 class="home__title rep__title">Repertório <span id="homeCount"></span></h2>
+            <label class="search search--home">
+              <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="sr-only">Buscar música no repertório</span>
+              <input id="homeSearch" type="search" placeholder="Buscar música" autocomplete="off" enterkeyhint="search">
+              <button class="search__clear" id="homeSearchClear" type="button" aria-label="Limpar busca" hidden><svg class="ico"><use href="#i-x"/></svg></button>
+            </label>
+            <div class="rep__acoes"><button class="rep__acao" id="repMoreBtn" type="button" hidden><svg class="ico" aria-hidden="true"><use id="repMoreIco" href="#i-download"/></svg><span id="repMoreTxt">Baixar músicas</span></button></div>
+          </div>
+          <p class="rep__aviso" id="repAviso" role="status" aria-live="polite" hidden></p>
+          <div class="rep__filtros" id="repFiltros" role="group" aria-label="Filtrar músicas">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Todas</button>
+            <button class="chip" type="button" data-f="fav" aria-pressed="false">Favoritas</button>
+            <button class="chip" type="button" data-f="estudo" aria-pressed="false">Em estudo</button>
+            <button class="chip" type="button" data-f="estudada" aria-pressed="false">Estudadas</button>
+            <button class="chip" type="button" data-f="novo" aria-pressed="false">Para começar</button>
+          </div>
+        </div>
+        <div class="lista-cab" aria-hidden="true"><span>#</span><span>Música</span><span>Meu progresso</span><span>Duração</span></div>
+        <ol class="home__songs" id="homeList"></ol>
+        <p class="home__empty" id="homeEmpty" hidden><span id="homeEmptyTxt">Nenhuma música encontrada.</span> <button class="text-link" id="homeEmptyClear" type="button">Limpar busca</button></p>
+        <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="../assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div></footer>
   </div>
 </section>
+<div class="prog-backdrop" id="progBackdrop" hidden></div>
+    <section class="prog" id="progPage" role="dialog" aria-modal="true" aria-labelledby="progTitle" hidden>
+      <div class="prog__scroll">
+        <div class="prog__head">
+          <button class="tools__back" id="btnProgBack" type="button"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Repertório</span></button>
+        </div>
+        <h2 class="prog__title" id="progTitle">Meu progresso</h2>
+        <div class="prog__sum">
+          <div class="ring" id="progRing">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+            <strong class="ring__pct" data-prog="pct">0%</strong>
+          </div>
+          <p class="prog__count"><span data-prog="sub">0 de 0 estudadas</span></p>
+        </div>
+        <div class="prog__msg" id="progMsg" hidden><strong id="progMsgT"></strong><span id="progMsgS"></span></div>
+        <div class="prog__cats" role="group" aria-label="Filtrar por situação">
+          <button class="pcat pcat--estudada" type="button" data-cat="estudada" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Estudadas</span><strong data-cnt="estudada">0</strong><svg class="ico pcat__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button class="pcat pcat--estudo" type="button" data-cat="estudo" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Em estudo</span><strong data-cnt="estudo">0</strong><svg class="ico pcat__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button class="pcat pcat--comecar" type="button" data-cat="" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-circle"/></svg><span>Para começar</span><strong data-cnt="">0</strong><svg class="ico pcat__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <h3 class="prog__listtitle" id="progListTitle">Em estudo</h3>
+        <ul class="prog__list" id="progList"></ul>
+        <p class="prog__empty" id="progEmpty" hidden></p>
+        <p class="prog__note">Seu progresso fica salvo neste aparelho.</p>
+      </div>
+      <div class="prog__foot">
+        <button class="btn-primary prog__go" id="btnProgGo" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span id="progGoTxt">Continuar ensaio</span></button>
+      </div>
+    </section>
 <script type="module" src="lista.js"></script>
 </body>
 </html>
